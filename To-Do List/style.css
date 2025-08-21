@@ -1,0 +1,145 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #153677, #4e085f);
+}
+
+.To-Do-app{
+    width: 100%;
+    max-width: 540px;
+    background: #fff;
+    margin: 100px;
+    border-radius: 10px;
+    padding: 40px 30px;
+}
+
+.To-Do-app h2{
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.To-Do-app h2 img{
+    width: 30px;
+    margin-left: 10px;
+}
+
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+}
+
+input{
+   flex: 1;
+   border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+
+}
+
+button{
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #ff5945;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+
+}
+
+ul li{
+    list-style: none;
+    font-size: 16px;
+    padding: 16px 8px 12px 50px;
+    user-select: none;
+    position: relative;
+
+}
+
+ul li::before{
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-image: url('/javascript-projects/images/unchecked.png');
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+}
+
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+   
+ul li.checked::before{
+    background-image: url('/javascript-projects/images/checked.png');
+}
+
+ul li span{
+    position: absolute;
+    top: 5px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+ul li span:hover{
+    background: #b11504;
+    color: #fff;
+    border-radius: 50%;
+}
+
+#emptyMsg{
+    text-align: center;
+    margin-top: 20px;
+    color: #ff5945;
+    font-size: 18px;
+}
+
+#popupMsg {
+  visibility: hidden;
+  min-width: 200px;
+  background-color: #db1818;
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  padding: 10px;
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+#popupMsg.show {
+  visibility: visible;
+  opacity: 1;
+}
